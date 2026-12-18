@@ -1,0 +1,5 @@
+config/db.local.php
+uploads/items/*
+uploads/biodata/*
+!uploads/items/.gitkeep
+!uploads/biodata/.htaccess

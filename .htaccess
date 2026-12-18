@@ -1,0 +1,14 @@
+Options -Indexes
+DirectoryIndex index.php
+
+# Keep dotfiles and project notes private.
+<FilesMatch "^(\.|README\.md)">
+    Require all denied
+</FilesMatch>
+RedirectMatch 404 /\.git
+
+<IfModule mod_headers.c>
+    Header set X-Content-Type-Options "nosniff"
+    Header set X-Frame-Options "SAMEORIGIN"
+    Header set Referrer-Policy "same-origin"
+</IfModule>
