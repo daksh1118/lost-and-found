@@ -58,6 +58,7 @@ There is no way to become an administrator through the website.
 | `tools/` | Command-line scripts, blocked from the web |
 | `uploads/` | Photos, saved under random names |
 | `assets/` | CSS, JavaScript, fonts, Bootstrap |
+| `DESIGN.md` | Colours, type and rules of the visual design |
 | `lib/dompdf/` | PDF library |
 
 ## How it behaves
@@ -81,4 +82,4 @@ There is no way to become an administrator through the website.
 
 ## Credits
 
-[Bootstrap](https://getbootstrap.com) (MIT), [Dompdf](https://github.com/dompdf/dompdf) (LGPL 2.1), [Bricolage Grotesque](https://github.com/ateliertriay/bricolage) and [Public Sans](https://public-sans.digital.gov) (SIL Open Font License), [DejaVu fonts](https://dejavu-fonts.github.io).
+[Bootstrap](https://getbootstrap.com) (MIT), [Dompdf](https://github.com/dompdf/dompdf) (LGPL 2.1), [Dela Gothic One](https://fonts.google.com/specimen/Dela+Gothic+One) and [Public Sans](https://public-sans.digital.gov) (SIL Open Font License), [DejaVu fonts](https://dejavu-fonts.github.io).

@@ -54,6 +54,13 @@ function badge(string $label): string
     return '<span class="badge badge-' . strtolower($label) . '">' . e($label) . '</span>';
 }
 
+/** Claim status with two dots that touch, overlap or sit apart. */
+function claim_badge(string $status): string
+{
+    return '<span class="claim-status"><span class="match match-' . strtolower($status) . '" aria-hidden="true"></span>'
+        . badge($status) . '</span>';
+}
+
 // --------------------------------------------------------------------- Input
 
 /** Read one text field from $_POST or $_GET. Arrays and broken text become ''. */

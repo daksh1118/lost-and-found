@@ -14,7 +14,7 @@ $links = $adminPage
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <title><?= e($pageTitle ?? 'Home') ?> | CampusConnect</title>
-    <link rel="icon" href="<?= e(url('assets/images/favicon.svg')) ?>" type="image/svg+xml">
+    <link rel="icon" href="<?= e(url('assets/images/mark.svg')) ?>" type="image/svg+xml">
     <link rel="stylesheet" href="<?= e(url('assets/vendor/bootstrap/bootstrap.min.css')) ?>">
     <link rel="stylesheet" href="<?= e(url('assets/css/style.css')) ?>">
 </head>
@@ -23,7 +23,7 @@ $links = $adminPage
 <nav class="navbar navbar-expand-lg site-nav"<?= $adminPage ? ' data-bs-theme="dark"' : '' ?> aria-label="Main">
     <div class="container">
         <a class="navbar-brand" href="<?= e(url($adminPage ? 'admin/dashboard.php' : 'index.php')) ?>">
-            CampusConnect<?= $adminPage ? ' <small>Admin</small>' : '' ?>
+            <img src="<?= e(url('assets/images/mark.svg')) ?>" width="48" height="32" alt="">CampusConnect<?= $adminPage ? ' <small>Admin</small>' : '' ?>
         </a>
         <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#nav"
                 aria-controls="nav" aria-expanded="false" aria-label="Open menu">

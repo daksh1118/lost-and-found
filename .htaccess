@@ -2,7 +2,7 @@ Options -Indexes
 DirectoryIndex index.php
 
 # Keep dotfiles and project notes private.
-<FilesMatch "^(\.|README\.md)">
+<FilesMatch "^(\.|README\.md|DESIGN\.md)">
     Require all denied
 </FilesMatch>
 RedirectMatch 404 /\.git

@@ -34,7 +34,7 @@ require __DIR__ . '/includes/header.php';
                         <?php else: ?>
                             <?= e($claim['item_name']) ?>
                         <?php endif ?>
-                        <?= badge($claim['status']) ?>
+                        <?= claim_badge($claim['status']) ?>
                     </h2>
                     <p class="record-meta"><?= ticket_no((int) $claim['item_report_id']) ?> · Found at <?= e($claim['location']) ?> · Claimed <?= format_date($claim['created_at']) ?><?= $claim['reviewed_at'] ? ' · Reviewed ' . format_date($claim['reviewed_at']) : '' ?></p>
                     <p class="prose"><?= nl2br(e($claim['claim_message'])) ?></p>

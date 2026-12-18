@@ -69,27 +69,26 @@ function check_event_date(string $date): ?string
     return null;
 }
 
-/** Print one item card, drawn as a lost-property tag. */
+/** Print one item as a notice on the board. */
 function report_card(array $report, string $footer = ''): void
 {
     $link = url('item.php?id=' . $report['id']);
     ?>
     <div class="col">
-        <article class="tag tag-<?= strtolower($report['report_type']) ?>">
-            <div class="tag-head">
-                <span class="tag-type"><?= e($report['report_type']) ?></span>
-                <span class="tag-hole" aria-hidden="true"></span>
-                <span class="tag-no"><?= ticket_no((int) $report['id']) ?></span>
+        <article class="notice notice-<?= strtolower($report['report_type']) ?>">
+            <div class="notice-head">
+                <span class="notice-type"><?= e($report['report_type']) ?></span>
+                <span class="notice-no"><?= ticket_no((int) $report['id']) ?></span>
             </div>
-            <div class="tag-photo">
+            <div class="notice-photo">
                 <?php if ($report['photo_path']): ?>
                     <img src="<?= e(url($report['photo_path'])) ?>" alt="Photo of <?= e($report['item_name']) ?>" loading="lazy">
                 <?php else: ?>
-                    <span>No photo added</span>
+                    <div class="notice-blank"><span>No photo added</span></div>
                 <?php endif ?>
             </div>
-            <div class="tag-body">
-                <h3 class="tag-title"><a class="stretched-link" href="<?= e($link) ?>"><?= e($report['item_name']) ?></a></h3>
+            <div class="notice-body">
+                <h3 class="notice-title"><a class="stretched-link" href="<?= e($link) ?>"><?= e($report['item_name']) ?></a></h3>
                 <dl class="facts">
                     <div><dt>Category</dt><dd><?= e($report['category']) ?></dd></div>
                     <div><dt>Where</dt><dd><?= e($report['location']) ?></dd></div>

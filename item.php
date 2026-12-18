@@ -29,16 +29,15 @@ require __DIR__ . '/includes/header.php';
 <p><a href="<?= e(url('index.php')) ?>">Browse all items</a></p>
 
 <div class="item-layout">
-    <article class="tag tag-large tag-<?= $isFound ? 'found' : 'lost' ?>">
-        <div class="tag-head">
-            <span class="tag-type"><?= e($report['report_type']) ?></span>
-            <span class="tag-hole" aria-hidden="true"></span>
-            <span class="tag-no"><?= ticket_no((int) $report['id']) ?></span>
+    <article class="notice notice-large notice-<?= $isFound ? 'found' : 'lost' ?>">
+        <div class="notice-head">
+            <span class="notice-type"><?= e($report['report_type']) ?></span>
+            <span class="notice-no"><?= ticket_no((int) $report['id']) ?></span>
         </div>
         <?php if ($report['photo_path']): ?>
-            <div class="tag-photo"><img src="<?= e(url($report['photo_path'])) ?>" alt="Photo of <?= e($report['item_name']) ?>"></div>
+            <div class="notice-photo"><img src="<?= e(url($report['photo_path'])) ?>" alt="Photo of <?= e($report['item_name']) ?>"></div>
         <?php endif ?>
-        <div class="tag-body">
+        <div class="notice-body">
             <h1><?= e($report['item_name']) ?></h1>
             <?php if ($canManage): ?><p><?= badge($report['status']) ?></p><?php endif ?>
             <p class="prose"><?= nl2br(e($report['description'])) ?></p>
@@ -79,7 +78,7 @@ require __DIR__ . '/includes/header.php';
             <a class="btn btn-primary" href="<?= e(url('claim.php?item_id=' . $report['id'])) ?>">Log in to claim</a>
         <?php elseif ($myClaim): ?>
             <h2>Your claim</h2>
-            <p><?= badge($myClaim['status']) ?></p>
+            <p><?= claim_badge($myClaim['status']) ?></p>
             <p>You have already claimed this item. <a href="<?= e(url('my-claims.php')) ?>">See My Claims</a></p>
         <?php else: ?>
             <h2>Is this yours?</h2>

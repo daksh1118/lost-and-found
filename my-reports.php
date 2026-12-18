@@ -23,7 +23,7 @@ require __DIR__ . '/includes/header.php';
 <?php else: ?>
     <div class="row row-cols-1 row-cols-md-2 row-cols-lg-3 g-4">
         <?php foreach ($reports as $report) {
-            report_card($report, '<p class="tag-status">' . badge($report['status']) . '</p>');
+            report_card($report, '<p class="notice-status">' . badge($report['status']) . '</p>');
         } ?>
     </div>
 <?php endif ?>

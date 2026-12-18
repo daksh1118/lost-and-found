@@ -87,7 +87,7 @@ require __DIR__ . '/../includes/header.php';
                 <div class="record-main">
                     <h2>
                         <a href="<?= e(url('item.php?id=' . $claim['item_report_id'])) ?>"><?= e($claim['item_name']) ?></a>
-                        <?= badge($claim['status']) ?>
+                        <?= claim_badge($claim['status']) ?>
                     </h2>
                     <p class="record-meta">
                         <?= ticket_no((int) $claim['item_report_id']) ?> · Found at <?= e($claim['location']) ?><br>

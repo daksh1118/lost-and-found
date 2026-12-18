@@ -57,16 +57,20 @@ $link = function (array $change) use ($q, $category, $type): string {
 $pageTitle = 'Browse Items';
 require __DIR__ . '/includes/header.php';
 ?>
-<header class="desk">
-    <div>
-        <h1>Lost something on campus? Check the tags.</h1>
-        <p>Every item handed in or reported missing gets a tag here. Found yours? Claim it, and the admin will check your details.</p>
-    </div>
-    <div class="desk-actions">
-        <a class="btn btn-lost" href="<?= e(url('report-item.php?type=Lost')) ?>">I lost something</a>
-        <a class="btn btn-found" href="<?= e(url('report-item.php?type=Found')) ?>">I found something</a>
-    </div>
-</header>
+<?php if (!$filtered && $page === 1): ?>
+    <header class="poster">
+        <h1 class="two-ink"><span class="ink-lost">Lost</span> <span class="ink-found">Found</span></h1>
+        <div>
+            <p>The campus notice board for missing things. If one of these is yours, claim it and the admin will check your details.</p>
+            <div class="poster-actions">
+                <a class="btn btn-lost" href="<?= e(url('report-item.php?type=Lost')) ?>">I lost something</a>
+                <a class="btn btn-found" href="<?= e(url('report-item.php?type=Found')) ?>">I found something</a>
+            </div>
+        </div>
+    </header>
+<?php else: // Someone who is searching needs the results, not the poster. ?>
+    <h1><?= $filtered ? 'Matching items' : 'All items' ?></h1>
+<?php endif ?>
 
 <form method="get" class="filters" role="search">
     <div class="filter-q">
@@ -83,7 +87,7 @@ require __DIR__ . '/includes/header.php';
 </form>
 
 <div class="list-head">
-    <h2><?= $filtered ? 'Matching items' : 'Recent items' ?></h2>
+    <h2><?= $filtered ? 'Results' : 'Recent items' ?></h2>
     <p><?= $total ?> <?= $total === 1 ? 'item' : 'items' ?><?php if ($filtered): ?> · <a href="<?= e(url('index.php')) ?>">Clear search</a><?php endif ?></p>
 </div>
 

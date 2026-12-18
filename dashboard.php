@@ -43,7 +43,7 @@ require __DIR__ . '/includes/header.php';
             <?php if ($claims): ?>
                 <ul class="mini-list">
                     <?php foreach ($claims as $row): ?>
-                        <li><span><?= e($row['item_name']) ?></span> <?= badge($row['status']) ?></li>
+                        <li><span><?= e($row['item_name']) ?></span> <?= claim_badge($row['status']) ?></li>
                     <?php endforeach ?>
                 </ul>
                 <a href="<?= e(url('my-claims.php')) ?>">See all claims</a>
